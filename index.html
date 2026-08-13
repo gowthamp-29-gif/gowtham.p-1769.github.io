@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gowtham | BTech CSE Student</title>
+
+
+    <!-- ==============================
+         CSS
+    =============================== -->
+
+    <style>
+
+        /* ---------- RESET ---------- */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #0f172a;
+            color: white;
+            line-height: 1.6;
+        }
+
+
+        /* ---------- NAVBAR ---------- */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            background: rgba(15, 23, 42, 0.95);
+
+            z-index: 1000;
+
+            border-bottom: 1px solid #334155;
+        }
+
+        nav {
+            max-width: 1100px;
+
+            margin: auto;
+
+            padding: 18px 25px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+
+            list-style: none;
+
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+
+            color: white;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .menu {
+            display: none;
+
+            background: none;
+
+            border: none;
+
+            color: white;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+
+        /* ---------- HERO ---------- */
+
+        #home {
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            text-align: center;
+
+            padding: 100px 20px 50px;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #1e3a8a,
+                    #0f172a 60%
+                );
+        }
+
+        .hero {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+
+            color: #cbd5e1;
+
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: #94a3b8;
+
+            font-size: 18px;
+
+            max-width: 700px;
+
+            margin: auto;
+
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 12px 25px;
+
+            border-radius: 6px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            cursor: pointer;
+        }
+
+        .primary {
+            background: #38bdf8;
+
+            color: #0f172a;
+        }
+
+        .primary:hover {
+            background: #0ea5e9;
+
+            transform: translateY(-3px);
+        }
+
+        .secondary {
+            border: 1px solid #38bdf8;
+
+            color: #38bdf8;
+        }
+
+        .secondary:hover {
+            background: #38bdf8;
+
+            color: #0f172a;
+        }
+
+
+        /* ---------- GENERAL ---------- */
+
+        section {
+            padding: 90px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+        .section-title {
+            text-align: center;
+
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+
+        /* ---------- ABOUT ---------- */
+
+        #about {
+            background: #111827;
+        }
+
+        .about-content {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 50px;
+
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 30px;
+
+            margin-bottom: 20px;
+
+            color: #38bdf8;
+        }
+
+        .about-text p {
+            color: #cbd5e1;
+
+            margin-bottom: 15px;
+        }
+
+        .about-box {
+            background: #1e293b;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            border: 1px solid #334155;
+        }
+
+        .about-box div {
+            margin-bottom: 15px;
+        }
+
+        .about-box strong {
+            color: #38bdf8;
+        }
+
+
+        /* ---------- SKILLS ---------- */
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: #1e293b;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            border: 1px solid #334155;
+
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+
+            border-color: #38bdf8;
+        }
+
+        .skill-card h3 {
+            color: #38bdf8;
+
+            margin-bottom: 15px;
+
+            font-size: 22px;
+        }
+
+        .skill-card p {
+            color: #cbd5e1;
+        }
+
+
+        /* ---------- PROJECTS ---------- */
+
+        #projects {
+            background: #111827;
+        }
+
+        .projects-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 25px;
+        }
+
+        .project-card {
+            background: #1e293b;
+
+            padding: 30px;
+
+            border-radius: 10px;
+
+            border: 1px solid #334155;
+
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+
+            border-color: #38bdf8;
+        }
+
+        .project-card h3 {
+            color: #38bdf8;
+
+            margin-bottom: 12px;
+
+            font-size: 23px;
+        }
+
+        .project-card p {
+            color: #cbd5e1;
+
+            margin-bottom: 20px;
+        }
+
+        .project-tags {
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: #0f172a;
+
+            color: #38bdf8;
+
+            padding: 5px 10px;
+
+            border-radius: 4px;
+
+            font-size: 13px;
+        }
+
+
+        /* ---------- EDUCATION ---------- */
+
+        .education {
+            background: #0f172a;
+
+            max-width: 750px;
+
+            margin: auto;
+        }
+
+        .education-card {
+            background: #1e293b;
+
+            border-left: 4px solid #38bdf8;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+
+            border-radius: 5px;
+        }
+
+        .education-card h3 {
+            color: #38bdf8;
+
+            margin-bottom: 5px;
+        }
+
+        .education-card p {
+            color: #cbd5e1;
+        }
+
+
+        /* ---------- CONTACT ---------- */
+
+        #contact {
+            background: #111827;
+        }
+
+        .contact-container {
+            max-width: 700px;
+
+            margin: auto;
+
+            text-align: center;
+        }
+
+        .contact-container p {
+            color: #cbd5e1;
+
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+
+            color: #38bdf8;
+
+            border: 1px solid #38bdf8;
+
+            padding: 10px 20px;
+
+            border-radius: 5px;
+
+            transition: 0.3s;
+        }
+
+        .contact-links a:hover {
+            background: #38bdf8;
+
+            color: #0f172a;
+        }
+
+
+        /* ---------- FOOTER ---------- */
+
+        footer {
+            text-align: center;
+
+            padding: 25px;
+
+            background: #020617;
+
+            color: #94a3b8;
+        }
+
+
+        /* ---------- SCROLL TOP ---------- */
+
+        #topBtn {
+            position: fixed;
+
+            bottom: 25px;
+
+            right: 25px;
+
+            width: 45px;
+
+            height: 45px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #38bdf8;
+
+            color: #0f172a;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            display: none;
+        }
+
+
+        /* ---------- MOBILE ---------- */
+
+        @media (max-width: 768px) {
+
+            .nav-links {
+                position: absolute;
+
+                top: 70px;
+
+                left: 0;
+
+                width: 100%;
+
+                background: #0f172a;
+
+                flex-direction: column;
+
+                text-align: center;
+
+                display: none;
+
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero h2 {
+                font-size: 22px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==============================
+         NAVIGATION
+    =============================== -->
+
+    <header>
+
+        <nav>
+
+            <div class="logo">
+                Gowtham<span>.</span>
+            </div>
+
+
+            <button
+                class="menu"
+                id="menuBtn">
+
+                ☰
+
+            </button>
+
+
+            <ul
+                class="nav-links"
+                id="navLinks">
+
+                <li>
+                    <a href="#home">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#about">
+                        About
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#skills">
+                        Skills
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#projects">
+                        Projects
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#education">
+                        Education
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#contact">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- ==============================
+         HOME
+    =============================== -->
+
+    <section id="home">
+
+        <div class="hero">
+
+            <h1>
+                Hi, I'm
+                <span>Gowtham</span>
+            </h1>
+
+            <h2>
+                BTech CSE Student & Aspiring Developer
+            </h2>
+
+            <p>
+                I am passionate about programming,
+                Python, Data Analysis, problem solving,
+                and building useful projects.
+                I am continuously improving my technical
+                skills and preparing myself for a career
+                in the software industry.
+            </p>
+
+
+            <div class="buttons">
+
+                <a
+                    href="#projects"
+                    class="btn primary">
+
+                    View My Projects
+
+                </a>
+
+
+                <a
+                    href="#contact"
+                    class="btn secondary">
+
+                    Contact Me
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         ABOUT
+    =============================== -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    About Me
+                </h2>
+
+                <p>
+                    Get to know me
+                </p>
+
+            </div>
+
+
+            <div class="about-content">
+
+
+                <div class="about-text">
+
+                    <h3>
+                        Who I Am
+                    </h3>
+
+                    <p>
+                        I am a BTech Computer Science
+                        Engineering student who enjoys
+                        learning programming and solving
+                        problems.
+                    </p>
+
+                    <p>
+                        Currently, I am focusing on Python,
+                        Data Analysis, Data Structures and
+                        Algorithms, and Web Development.
+                    </p>
+
+                    <p>
+                        My goal is to become a skilled
+                        software professional and build
+                        real-world projects that solve
+                        practical problems.
+                    </p>
+
+                </div>
+
+
+                <div class="about-box">
+
+                    <div>
+                        <strong>Name:</strong>
+                        Gowtham
+                    </div>
+
+                    <div>
+                        <strong>Degree:</strong>
+                        BTech CSE
+                    </div>
+
+                    <div>
+                        <strong>Focus:</strong>
+                        Python & Data Analysis
+                    </div>
+
+                    <div>
+                        <strong>Interests:</strong>
+                        Coding, Projects & Problem Solving
+                    </div>
+
+                    <div>
+                        <strong>Goal:</strong>
+                        Software Developer
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         SKILLS
+    =============================== -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    My Skills
+                </h2>
+
+                <p>
+                    Technologies and concepts I am learning
+                </p>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+
+                <div class="skill-card">
+
+                    <h3>
+                        Python
+                    </h3>
+
+                    <p>
+                        Python fundamentals, functions,
+                        loops, lists, dictionaries,
+                        OOP, problem solving and
+                        project development.
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <h3>
+                        Data Analysis
+                    </h3>
+
+                    <p>
+                        Pandas, NumPy, Matplotlib,
+                        data cleaning, filtering,
+                        grouping and visualization.
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <h3>
+                        DSA
+                    </h3>
+
+                    <p>
+                        Arrays, strings, searching,
+                        sorting, stacks, queues,
+                        linked lists and algorithms.
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <h3>
+                        HTML & CSS
+                    </h3>
+
+                    <p>
+                        Responsive websites,
+                        layouts, navigation bars,
+                        cards and modern UI design.
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <h3>
+                        JavaScript
+                    </h3>
+
+                    <p>
+                        DOM manipulation, events,
+                        functions, forms and
+                        interactive web pages.
+                    </p>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <h3>
+                        Git & GitHub
+                    </h3>
+
+                    <p>
+                        Version control, repositories,
+                        commits, pushing projects and
+                        GitHub Pages deployment.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         PROJECTS
+    =============================== -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    My Projects
+                </h2>
+
+                <p>
+                    Some projects I have worked on
+                </p>
+
+            </div>
+
+
+            <div class="projects-grid">
+
+
+                <div class="project-card">
+
+                    <h3>
+                        Travel Website
+                    </h3>
+
+                    <p>
+                        A responsive travel website
+                        containing destinations,
+                        packages, gallery and
+                        contact sections.
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="tag">
+                            HTML
+                        </span>
+
+                        <span class="tag">
+                            CSS
+                        </span>
+
+                        <span class="tag">
+                            JavaScript
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="project-card">
+
+                    <h3>
+                        Data Analysis Project
+                    </h3>
+
+                    <p>
+                        A Python data analysis project
+                        using Pandas and Matplotlib
+                        to analyze and visualize
+                        datasets.
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="tag">
+                            Python
+                        </span>
+
+                        <span class="tag">
+                            Pandas
+                        </span>
+
+                        <span class="tag">
+                            NumPy
+                        </span>
+
+                        <span class="tag">
+                            Matplotlib
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="project-card">
+
+                    <h3>
+                        Python Projects
+                    </h3>
+
+                    <p>
+                        Small Python projects created
+                        to practice programming,
+                        functions, OOP and
+                        logic building.
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="tag">
+                            Python
+                        </span>
+
+                        <span class="tag">
+                            OOP
+                        </span>
+
+                        <span class="tag">
+                            Logic
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="project-card">
+
+                    <h3>
+                        More Projects Coming Soon
+                    </h3>
+
+                    <p>
+                        I am continuously learning
+                        and building new projects.
+                        More projects will be added
+                        here as I improve my skills.
+                    </p>
+
+
+                    <div class="project-tags">
+
+                        <span class="tag">
+                            Learning
+                        </span>
+
+                        <span class="tag">
+                            Building
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         EDUCATION
+    =============================== -->
+
+    <section id="education">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Education
+                </h2>
+
+                <p>
+                    My academic journey
+                </p>
+
+            </div>
+
+
+            <div class="education">
+
+
+                <div class="education-card">
+
+                    <h3>
+                        BTech - Computer Science Engineering
+                    </h3>
+
+                    <p>
+                        Currently pursuing BTech in
+                        Computer Science Engineering.
+                    </p>
+
+                </div>
+
+
+                <div class="education-card">
+
+                    <h3>
+                        Technical Learning
+                    </h3>
+
+                    <p>
+                        Currently improving skills in
+                        Python, Data Analysis, DSA,
+                        Web Development and
+                        problem solving.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         CONTACT
+    =============================== -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <h2>
+                    Contact Me
+                </h2>
+
+                <p>
+                    Let's connect
+                </p>
+
+            </div>
+
+
+            <div class="contact-container">
+
+                <p>
+                    Interested in connecting or
+                    discussing a project?
+                    Feel free to reach out to me.
+                </p>
+
+
+                <div class="contact-links">
+
+                    <a
+                        href="mailto:your-email@gmail.com">
+
+                        Email
+
+                    </a>
+
+
+                    <a
+                        href="https://github.com/"
+                        target="_blank">
+
+                        GitHub
+
+                    </a>
+
+
+                    <a
+                        href="https://www.linkedin.com/"
+                        target="_blank">
+
+                        LinkedIn
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer>
+
+        <p>
+            © 2026 Gowtham.
+            Built with HTML, CSS & JavaScript.
+        </p>
+
+    </footer>
+
+
+
+    <!-- SCROLL TOP BUTTON -->
+
+    <button
+        id="topBtn"
+        onclick="goTop()">
+
+        ↑
+
+    </button>
+
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script>
+
+
+        // MOBILE MENU
+
+        const menuBtn =
+            document.getElementById("menuBtn");
+
+        const navLinks =
+            document.getElementById("navLinks");
+
+
+        menuBtn.addEventListener(
+            "click",
+            function () {
+
+                navLinks.classList.toggle(
+                    "active"
+                );
+
+            }
+        );
+
+
+        // CLOSE MENU WHEN LINK IS CLICKED
+
+        const links =
+            document.querySelectorAll(
+                ".nav-links a"
+            );
+
+
+        links.forEach(
+            function (link) {
+
+                link.addEventListener(
+                    "click",
+                    function () {
+
+                        navLinks.classList.remove(
+                            "active"
+                        );
+
+                    }
+                );
+
+            }
+        );
+
+
+        // SCROLL TO TOP BUTTON
+
+        const topBtn =
+            document.getElementById("topBtn");
+
+
+        window.addEventListener(
+            "scroll",
+            function () {
+
+                if (window.scrollY > 300) {
+
+                    topBtn.style.display =
+                        "block";
+
+                }
+
+                else {
+
+                    topBtn.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+
+        // GO TO TOP
+
+        function goTop() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>
